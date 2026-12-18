@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eng Amer Karim — Hilm | حلم: سجل أحلامك وخريطة رموزك</title>
+<meta name="description" content="Hilm من Eng Amer Karim: اكتب حلمك، وسّمه برموزه، وشوف خريطة الرموز اللي بتتكرر في أحلامك مع الوقت.">
+<style>
+:root{--bg:#07060f;--panel:rgba(18,15,34,.78);--line:rgba(150,140,200,.22);--ink:#ece9fb;--dim:#a49ec6;--lilac:#b9a7ff;--rose:#ff9ec4;--gold:#ffd79a}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#07060f;color:var(--ink);font-family:"Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.7;overflow-x:hidden}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.shell{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column}
+header{position:sticky;top:0;z-index:20;background:rgba(7,6,15,.76);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{max-width:1040px;margin:0 auto;padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.brand{display:flex;gap:10px;align-items:center;min-width:0}
+.orb{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#efe6ff,#9b83ff 55%,#4b3a8f);box-shadow:0 0 24px rgba(185,167,255,.5);flex:none}
+h1{font-size:15.5px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{font-size:11.5px;color:var(--dim)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{background:transparent;border:1px solid transparent;color:var(--dim);padding:7px 12px;border-radius:999px;font-size:13px;cursor:pointer;font-family:inherit}
+nav button.on{color:#1a1030;background:linear-gradient(135deg,var(--lilac),#7b62d8);font-weight:800}
+nav button:hover{color:var(--ink)}
+main{flex:1;max-width:1040px;margin:0 auto;padding:18px 16px 40px;width:100%}
+section{display:none;animation:f .45s ease}
+section.on{display:block}
+@keyframes f{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2{font-size:21px;margin:6px 0 4px}
+.lead{color:var(--dim);font-size:13.5px;margin:0 0 14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;backdrop-filter:blur(10px)}
+.grid2{display:grid;grid-template-columns:1.05fr .95fr;gap:14px}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+label{display:block;font-size:12px;color:var(--dim);margin:10px 0 4px}
+textarea,input[type=text],input[type=date],select{width:100%;background:rgba(10,8,22,.9);border:1px solid var(--line);color:var(--ink);border-radius:11px;padding:9px;font-size:14px;font-family:inherit}
+textarea:focus,input:focus,select:focus{outline:none;border-color:var(--lilac)}
+button.go{width:100%;margin-top:12px;padding:12px;border:0;border-radius:13px;background:linear-gradient(135deg,var(--lilac),#7b62d8);color:#1a1030;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.chip{border:1px solid var(--line);background:rgba(10,8,22,.9);color:var(--dim);border-radius:999px;padding:5px 11px;font-size:12px;cursor:pointer;font-family:inherit}
+.chip.on{border-color:var(--lilac);color:var(--ink);background:rgba(185,167,255,.14)}
+.moods{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.moods button{flex:1;min-width:70px;padding:8px 0;border-radius:10px;border:1px solid var(--line);background:rgba(10,8,22,.9);color:var(--dim);font-size:12px;cursor:pointer;font-family:inherit}
+.moods button.on{border-color:var(--rose);color:var(--ink);font-weight:700}
+.symbols{margin-top:6px}
+.sym{display:flex;align-items:center;gap:9px;margin-bottom:7px;cursor:pointer}
+.sym .nm{width:74px;font-size:12.5px;color:var(--ink)}
+.sym .bar{flex:1;height:9px;background:rgba(255,255,255,.06);border-radius:999px;overflow:hidden}
+.sym .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--lilac),var(--rose));border-radius:999px}
+.sym .ct{font-size:11.5px;color:var(--dim);width:26px;text-align:left}
+.dream{border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-bottom:9px;background:rgba(10,8,22,.6)}
+.dream .h{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--dim)}
+.dream .t{font-size:14px;margin-top:4px;white-space:pre-wrap}
+.dream .tags{margin-top:7px;display:flex;gap:5px;flex-wrap:wrap}
+.dream .tags span{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--dim)}
+.list{max-height:430px;overflow:auto;margin-top:8px}
+.kv{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.kv div{flex:1;min-width:92px;background:rgba(10,8,22,.7);border:1px solid var(--line);border-radius:12px;padding:9px;text-align:center}
+.kv b{display:block;font-size:19px;color:var(--gold)}
+.kv span{font-size:10.5px;color:var(--dim)}
+.mini{background:transparent;border:1px solid var(--line);color:var(--dim);border-radius:9px;padding:5px 10px;font-size:11.5px;cursor:pointer;font-family:inherit}
+.mini:hover{color:var(--lilac);border-color:var(--lilac)}
+.empty{color:var(--dim);font-size:12.5px;text-align:center;padding:16px;border:1px dashed var(--line);border-radius:12px}
+footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:15px;text-align:center;color:var(--dim);font-size:12px}
+.scene{position:relative;height:170px;border-radius:18px;overflow:hidden;border:1px solid var(--line);margin-bottom:14px}
+#sceneCv{position:absolute;inset:0;width:100%;height:100%}
+.scene .cap{position:absolute;bottom:8px;inset-inline:12px;font-size:12px;color:var(--dim)}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div class="shell">
+<header>
+  <div class="bar">
+    <div class="brand"><div class="orb"></div><div style="min-width:0"><h1>Eng Amer Karim — Hilm</h1><div class="tag">حلم · سجل أحلامك وخريطة رموزك</div></div></div>
+    <nav id="nav">
+      <button data-s="write" class="on">اكتب حلم</button>
+      <button data-s="map">خريطة الرموز</button>
+      <button data-s="all">كل الأحلام</button>
+      <button data-s="about">عن الموقع</button>
+    </nav>
+  </div>
+</header>
+<main>
+  <section id="s-write" class="on">
+    <h2>اكتب حلم</h2>
+    <p class="lead">اكتب اللي فاكره، وسّم الحلم برموزه، وشوف الرموز بتتكرر إزاي مع الوقت.</p>
+    <div class="scene"><canvas id="sceneCv"></canvas><div class="cap" id="sceneCap">الليل بيسيب حاجات في الدماغ...</div></div>
+    <div class="grid2">
+      <div class="card">
+        <label>الحلم</label>
+        <textarea id="txt" rows="5" placeholder="مثال: كنت ماشي في شارع فاضي والقمر قريب جداً..."></textarea>
+        <label>التاريخ</label>
+        <input id="date" type="date">
+        <label>الرموز (اختار اللي ظهر)</label>
+        <div class="chips" id="chips"></div>
+        <label>إحساس الحلم</label>
+        <div class="moods" id="moods">
+          <button data-m="هادئ">هادئ</button>
+          <button data-m="غريب" class="on">غريب</button>
+          <button data-m="جميل">جميل</button>
+          <button data-m="مخيف">مخيف</button>
+        </div>
+        <button class="go" id="save">احفظ الحلم</button>
+        <div class="kv">
+          <div><b id="kN">0</b><span>حلم في السجل</span></div>
+          <div><b id="kSym">—</b><span>أكتر رمز متكرر</span></div>
+          <div><b id="kLast">—</b><span>آخر حلم</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2 style="font-size:15px;margin-top:0">أقوى الرموز عندك</h2>
+        <div class="symbols" id="topSym"></div>
+        <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+          <button class="mini" id="exp">تصدير الأحلام</button>
+          <button class="mini" id="clr">حذف الكل</button>
+        </div>
+        <p class="lead" style="margin-top:12px;font-size:12.5px" id="hint">كل حلم بيضيف لخريطة رموزك. اضغط على أي رمز تشوف الأحلام اللي فيه.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="s-map">
+    <h2>خريطة الرموز</h2>
+    <p class="lead">عدد المرات اللي كل رمز ظهر فيها في أحلامك، من الأكتر للأقل.</p>
+    <div class="grid2">
+      <div class="card"><div class="symbols" id="mapSym"></div></div>
+      <div class="card">
+        <h2 style="font-size:15px;margin-top:0" id="filterTitle">اختار رمز من الشمال</h2>
+        <div class="list" id="filterList"><div class="empty">لما تضغط على رمز، هتظهر هنا كل الأحلام اللي فيها.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="s-all">
+    <h2>كل الأحلام</h2>
+    <p class="lead">سجل أحلامك كامل، والأحدث فوق.</p>
+    <div class="card">
+      <input id="q" type="text" placeholder="دوّر في الأحلام أو الرموز...">
+      <div class="list" id="allList"></div>
+    </div>
+  </section>
+
+  <section id="s-about">
+    <h2>عن الموقع</h2>
+    <p class="lead">حلم: سجل شخصي لأحلامك، بيحوّلها لخريطة رموز توريك اللي بيتكرر.</p>
+    <div class="card">
+      <p style="margin-top:0">الفكرة إن الحلم لما يتكتب بيتحول من إحساس عابر لحاجة تتشاف: تكتب الحلم، توسّمه برموزه، والموقع يعدّ الرموز ويوريك الأقوى فيهم، وتقدر ترجع لأي حلم بالتاريخ.</p>
+      <p>كل حاجة بتشتغل في متصفحك: البيانات في localStorage، مفيش سيرفر ولا حسابات ولا صور.</p>
+      <p style="color:var(--dim);font-size:12.5px;margin-bottom:0">Eng Amer Karim — Hilm</p>
+    </div>
+  </section>
+</main>
+<footer>Eng Amer Karim — Hilm · كل أحلامك محفوظة على جهازك بس.</footer>
+</div>
+<script>
+"use strict";
+var TAGS=["بحر","طيران","سقوط","باب","قمر","مطر","شارع","بيت","حديقة","قطة","صوت","ضوء","ظلام","مدرسة","سفر"];
+var KEY="hilm_dreams_v1";
+var picked={}, mood="غريب", filterTag=null;
+
+/* nav */
+var nav=document.getElementById("nav");
+function show(n){
+  [].forEach.call(document.querySelectorAll("main section"),function(s){ s.classList.toggle("on",s.id==="s-"+n); });
+  [].forEach.call(nav.children,function(b){ b.classList.toggle("on",b.dataset.s===n); });
+  if(n==="map") renderMap();
+  if(n==="all") renderAll();
+  if(n==="write") renderTop();
+}
+nav.onclick=function(e){ if(e.target.dataset.s){ show(e.target.dataset.s); blip(620); } };
+
+/* background + scene */
+var bg=document.getElementById("bg"), bx=bg.getContext("2d"), dust=[];
+function resizeBg(){
+  bg.width=innerWidth; bg.height=innerHeight;
+  dust=[]; for(var i=0;i<80;i++) dust.push({x:Math.random()*bg.width,y:Math.random()*bg.height,r:Math.random()*1.8+.4,p:Math.random()*6.28,v:Math.random()*.25+.05});
+}
+function drawBg(){
+  var g=bx.createLinearGradient(0,0,0,bg.height);
+  g.addColorStop(0,"#07060f"); g.addColorStop(.6,"#0b0918"); g.addColorStop(1,"#100b22");
+  bx.fillStyle=g; bx.fillRect(0,0,bg.width,bg.height);
+  dust.forEach(function(d){
+    d.y-=d.v; d.p+=.015; if(d.y<-8){ d.y=bg.height+8; d.x=Math.random()*bg.width; }
+    bx.beginPath(); bx.arc(d.x+Math.sin(d.p)*12,d.y,d.r,0,7);
+    bx.fillStyle="rgba(185,167,255,"+(.08+.14*Math.abs(Math.sin(d.p))).toFixed(2)+")"; bx.fill();
+  });
+  requestAnimationFrame(drawBg);
+}
+var scv=document.getElementById("sceneCv"), sx=scv.getContext("2d"), fog=[];
+function resizeScene(){ var r=scv.getBoundingClientRect(); scv.width=r.width||600; scv.height=r.height||170;
+  if(!fog.length) for(var i=0;i<7;i++) fog.push({x:Math.random(),y:Math.random()*.6+.2,r:.2+Math.random()*.35,s:.0006+Math.random()*.0008}); }
+function drawScene(){
+  var W=scv.width,H=scv.height; sx.clearRect(0,0,W,H);
+  var g=sx.createLinearGradient(0,0,0,H); g.addColorStop(0,"#0a0818"); g.addColorStop(1,"#1a1136");
+  sx.fillStyle=g; sx.fillRect(0,0,W,H);
+  fog.forEach(function(f){
+    f.x+=f.s; if(f.x>1.3) f.x=-.3;
+    var rg=sx.createRadialGradient(f.x*W,f.y*H,0,f.x*W,f.y*H,f.r*W);
+    rg.addColorStop(0,"rgba(185,167,255,.16)"); rg.addColorStop(1,"rgba(185,167,255,0)");
+    sx.fillStyle=rg; sx.beginPath(); sx.arc(f.x*W,f.y*H,f.r*W,0,7); sx.fill();
+  });
+  for(var i=0;i<26;i++){
+    var x=(i*97%W), y=(i*53%H);
+    sx.beginPath(); sx.arc(x,y,(i%3)*.6+.5,0,7);
+    sx.fillStyle="rgba(255,215,154,.5)"; sx.fill();
+  }
+  requestAnimationFrame(drawScene);
+}
+
+/* audio */
+var actx=null;
+function audio(){ if(!actx){ try{ actx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } if(actx&&actx.state==="suspended") actx.resume(); return actx; }
+function blip(f){
+  var a=audio(); if(!a) return;
+  var o=a.createOscillator(), g=a.createGain();
+  o.type="sine"; o.frequency.value=f;
+  g.gain.setValueAtTime(.0001,a.currentTime);
+  g.gain.exponentialRampToValueAtTime(.06,a.currentTime+.02);
+  g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+.8);
+  o.connect(g); g.connect(a.destination); o.start(); o.stop(a.currentTime+.85);
+}
+
+/* data */
+function dreams(){ try{ return JSON.parse(localStorage.getItem(KEY)||"[]"); }catch(e){ return []; } }
+function persist(l){ try{ localStorage.setItem(KEY,JSON.stringify(l)); }catch(e){} }
+function fmt(iso){ if(!iso) return ""; var d=new Date(iso+"T12:00:00"); return d.toLocaleDateString("ar-EG",{day:"numeric",month:"long",year:"numeric"}); }
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+function counts(){
+  var c={}; dreams().forEach(function(d){ (d.tags||[]).forEach(function(t){ c[t]=(c[t]||0)+1; }); });
+  return c;
+}
+function renderChips(){
+  var box=document.getElementById("chips"); box.innerHTML="";
+  TAGS.forEach(function(t){
+    var b=document.createElement("button"); b.className="chip"+(picked[t]?" on":""); b.textContent=t;
+    b.onclick=function(){ picked[t]=!picked[t]; b.classList.toggle("on"); };
+    box.appendChild(b);
+  });
+}
+function renderTop(){
+  var c=counts(), box=document.getElementById("topSym");
+  var ks=Object.keys(c).sort(function(a,b){return c[b]-c[a];}).slice(0,6);
+  document.getElementById("kN").textContent=dreams().length;
+  document.getElementById("kSym").textContent=ks.length?ks[0]:"—";
+  var l=dreams(); document.getElementById("kLast").textContent=l.length?fmt(l[0].date):"—";
+  if(!ks.length){ box.innerHTML='<div class="empty">لسه مفيش رموز. اكتب أول حلم واختار رموزه.</div>'; return; }
+  var max=c[ks[0]];
+  box.innerHTML="";
+  ks.forEach(function(k){
+    var d=document.createElement("div"); d.className="sym";
+    d.innerHTML='<span class="nm">'+k+'</span><span class="bar"><i style="width:'+Math.round(c[k]/max*100)+'%"></i></span><span class="ct">'+c[k]+'</span>';
+    d.onclick=function(){ filterTag=k; show("map"); renderMap(); };
+    box.appendChild(d);
+  });
+}
+function renderMap(){
+  var c=counts(), box=document.getElementById("mapSym");
+  var ks=Object.keys(c).sort(function(a,b){return c[b]-c[a];});
+  if(!ks.length){ box.innerHTML='<div class="empty">مفيش رموز بعد.</div>'; return; }
+  var max=c[ks[0]]; box.innerHTML="";
+  ks.forEach(function(k){
+    var d=document.createElement("div"); d.className="sym";
+    d.innerHTML='<span class="nm">'+k+'</span><span class="bar"><i style="width:'+Math.round(c[k]/max*100)+'%"></i></span><span class="ct">'+c[k]+'</span>';
+    d.onclick=function(){ filterTag=k; renderMap(); };
+    box.appendChild(d);
+  });
+  var list=document.getElementById("filterList"), title=document.getElementById("filterTitle");
+  if(!filterTag){ title.textContent="اختار رمز من الشمال"; list.innerHTML='<div class="empty">لما تضغط على رمز، هتظهر هنا كل الأحلام اللي فيها.</div>'; return; }
+  title.textContent="أحلام فيها: "+filterTag;
+  var ds=dreams().filter(function(d){ return (d.tags||[]).indexOf(filterTag)>=0; });
+  list.innerHTML="";
+  if(!ds.length){ list.innerHTML='<div class="empty">مفيش أحلام بالرمز ده.</div>'; return; }
+  ds.forEach(function(d){ list.appendChild(dreamCard(d,true)); });
+}
+function dreamCard(d,noDelete){
+  var el=document.createElement("div"); el.className="dream";
+  el.innerHTML='<div class="h"><span>'+fmt(d.date)+'</span><span>'+esc(d.mood)+'</span></div>'+
+    '<div class="t">'+esc(d.text)+'</div>'+
+    '<div class="tags">'+(d.tags||[]).map(function(t){return "<span>"+esc(t)+"</span>";}).join("")+'</div>';
+  if(!noDelete){
+    var b=document.createElement("button"); b.className="mini"; b.textContent="حذف"; b.style.marginTop="8px";
+    b.onclick=function(){ var l=dreams().filter(function(x){return x.id!==d.id;}); persist(l); renderAll(); renderTop(); renderMap(); };
+    el.appendChild(b);
+  }
+  return el;
+}
+function renderAll(){
+  var q=(document.getElementById("q").value||"").trim();
+  var l=dreams().slice().sort(function(a,b){return a.date<b.date?1:-1;});
+  if(q) l=l.filter(function(d){ return (d.text+" "+(d.tags||[]).join(" ")+" "+d.mood).indexOf(q)>=0; });
+  var box=document.getElementById("allList"); box.innerHTML="";
+  if(!l.length){ box.innerHTML='<div class="empty">مفيش أحلام مطابقة.</div>'; return; }
+  l.forEach(function(d){ box.appendChild(dreamCard(d,false)); });
+}
+document.getElementById("moods").onclick=function(e){
+  if(!e.target.dataset.m) return;
+  mood=e.target.dataset.m;
+  [].forEach.call(this.children,function(b){ b.classList.toggle("on",b.dataset.m===mood); });
+};
+document.getElementById("save").onclick=function(){
+  var t=document.getElementById("txt").value.trim();
+  if(!t){ document.getElementById("hint").textContent="اكتب الحلم الأول."; return; }
+  var d=document.getElementById("date").value||new Date().toISOString().slice(0,10);
+  var tags=Object.keys(picked).filter(function(k){return picked[k];});
+  var l=dreams();
+  l.unshift({id:"d"+Date.now().toString(36),text:t,date:d,tags:tags,mood:mood});
+  persist(l);
+  document.getElementById("txt").value=""; picked={}; renderChips(); renderTop(); renderMap(); renderAll();
+  document.getElementById("hint").textContent="اتحفظ. بقى عندك "+l.length+" حلم، والرموز اتحدثت.";
+  blip(700);
+};
+document.getElementById("q").oninput=renderAll;
+document.getElementById("exp").onclick=function(){
+  var blob=new Blob([JSON.stringify(dreams(),null,2)],{type:"application/json"});
+  var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="hilm-dreams.json"; a.click(); URL.revokeObjectURL(a.href);
+};
+document.getElementById("clr").onclick=function(){ if(confirm("حذف كل الأحلام من هذا الجهاز؟")){ persist([]); renderTop(); renderMap(); renderAll(); } };
+
+document.getElementById("date").value=new Date().toISOString().slice(0,10);
+var caps=["الليل بيسيب حاجات في الدماغ...","الحلم مش دايماً بيفسّر نفسه.","في حاجات بترجع بنفس الشكل.","سيب الحلم يتكتب قبل ما ينسى."];
+document.getElementById("sceneCap").textContent=caps[Math.floor(Math.random()*caps.length)];
+renderChips(); renderTop(); renderMap(); renderAll();
+resizeBg(); resizeScene(); drawBg(); drawScene();
+addEventListener("resize",function(){ resizeBg(); resizeScene(); });
+</script>
+</body>
+</html>
